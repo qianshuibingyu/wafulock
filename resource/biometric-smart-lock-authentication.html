@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>人脸、掌静脉与指纹智能锁：认证链路、失效原因和测试方法 | WAFU</title>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<link href="../css/technology-page.css" rel="stylesheet"/>
+<link href="../css/components.css?v=20261201-footer-layout" rel="stylesheet"/>
+<link href="/images/favicon.png" rel="icon" type="image/png"/>
+<meta content="从技术链路、现场测试和系统边界出发，核对智能门锁项目的实际行为。" name="description"/><meta content="智能锁, 技术测试, 门禁" name="keywords"/><link href="https://wafulock.cn/resource/biometric-smart-lock-authentication" rel="canonical"/><link href="https://wafuen.com/resource/biometric-smart-lock-authentication" hreflang="x-default" rel="alternate"/><link href="https://wafulock.cn/resource/biometric-smart-lock-authentication" hreflang="zh-CN" rel="alternate"/><link href="https://wafuen.com/resource/biometric-smart-lock-authentication" hreflang="en" rel="alternate"/><meta content="article" property="og:type"/><meta content="zh_CN" property="og:locale"/><meta content="人脸、掌静脉与指纹智能锁：认证链路、失效原因和测试方法" property="og:title"/><meta content="从技术链路、现场测试和系统边界出发，核对智能门锁项目的实际行为。" property="og:description"/><meta content="https://wafulock.cn/resource/biometric-smart-lock-authentication" property="og:url"/><meta content="https://wafulock.cn/images/webp/articles/biometric-authentication-concept.png" property="og:image"/><meta content="2026-11-14" property="article:published_time"/><meta content="2026-11-14" property="article:modified_time"/><meta content="summary_large_image" name="twitter:card"/><meta content="人脸、掌静脉与指纹智能锁：认证链路、失效原因和测试方法" name="twitter:title"/><meta content="从技术链路、现场测试和系统边界出发，核对智能门锁项目的实际行为。" name="twitter:description"/><meta content="https://wafulock.cn/images/webp/articles/biometric-authentication-concept.png" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "人脸、掌静脉与指纹智能锁：认证链路、失效原因和测试方法", "description": "智能门锁技术验证及系统边界。", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "zh-CN", "url": "https://wafulock.cn/resource/biometric-smart-lock-authentication", "author": {"@type": "Organization", "name": "WAFU"}, "publisher": {"@type": "Organization", "name": "WAFU"}}</script></head>
+<body>
+<nav class="navbar">
+<div class="nav-container">
+<a class="nav-logo" href="/">
+<img alt="WAFU标志" decoding="async" height="90" src="../images/logo.png" width="90"/>
+</a>
+<button aria-label="移动端菜单按钮" class="nav-toggle" id="navToggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<ul class="nav-list" id="navList">
+<li class="nav-item">
+<a class="nav-link" href="/">首页</a>
+</li>
+<li class="nav-item dropdown">
+<a class="nav-link" href="../products">产品中心</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-link" href="../products#product-RemoteLocks">隐形遥控锁</a></li>
+<li><a class="dropdown-link" href="../products#product-HandleLocks">指纹执手锁</a></li>
+<li><a class="dropdown-link" href="../products#product-PanelLocks">面板锁</a></li>
+<li><a class="dropdown-link" href="../products#product-CameraLocks">猫眼智能锁</a></li>
+<li><a class="dropdown-link" href="../products#product-KnobLocks">球形锁</a></li>
+</ul>
+</li>
+<li class="nav-item dropdown">
+<a class="nav-link" href="../applicable">应用场景</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-link" href="../applicable/residence">住宅</a></li>
+<li><a class="dropdown-link" href="../applicable/office">办公室</a></li>
+<li><a class="dropdown-link" href="../applicable/apartment">公寓</a></li>
+<li><a class="dropdown-link" href="../applicable/hotel">酒店</a></li>
+<li><a class="dropdown-link" href="../applicable/dormitory">学校宿舍</a></li>
+</ul>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../about">关于我们</a>
+</li>
+<li class="nav-item dropdown">
+<a class="nav-link active" href="../resource">资源中心</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-link" href="../resource/technology">技术文章</a></li>
+<li><a class="dropdown-link" href="../resource/question">常见问题</a></li>
+</ul>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../news">新闻中心</a>
+</li>
+<li class="nav-item dropdown">
+<span class="nav-link">语言</span>
+<ul class="dropdown-menu">
+<li><a class="dropdown-link" href="https://wafuen.com/resource/hotel-mobile-key-credential-exception-testing">English</a></li>
+<li><a class="dropdown-link" href="https://wafulockes.com/resource/hotel-mobile-key-credential-exception-testing">Español</a></li>
+<li><a class="dropdown-link" href="https://wafulockpt.com/resource/hotel-mobile-key-credential-exception-testing">Português</a></li>
+<li><a class="dropdown-link" href="https://wafulockde.com/resource/hotel-mobile-key-credential-exception-testing">Deutsch</a></li>
+<li><a class="dropdown-link" href="https://wafulockfr.com/resource/hotel-mobile-key-credential-exception-testing">Français</a></li>
+<li><a class="dropdown-link" href="https://wafulockit.com/resource/hotel-mobile-key-credential-exception-testing">Italiano</a></li>
+<li><a class="dropdown-link" href="https://wafulockru.com/resource/hotel-mobile-key-credential-exception-testing">Русский</a></li>
+<li><a class="dropdown-link" href="https://wafulock.cn/resource/hotel-mobile-key-credential-exception-testing" hreflang="zh-CN">简体中文</a></li>
+</ul>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../contact">联系我们</a>
+</li>
+</ul>
+</div>
+</nav>
+<nav aria-label="面包屑导航" class="breadcrumb-nav"><div class="breadcrumb-inner"><a class="breadcrumb-item" href="../index">首页</a><span class="breadcrumb-separator"></span><a class="breadcrumb-item" href="../resource">资源中心</a><span class="breadcrumb-separator"></span><a class="breadcrumb-item" href="./technology">技术文章</a><span class="breadcrumb-separator"></span><span aria-current="page" class="breadcrumb-current">人脸、掌静脉与指纹智能锁：认证链路、失效原因和测试方法</span></div></nav>
+<main><section class="wafu-tech-article"><article class="wafu-main-content"><header class="wafu-article-header"><h1 class="wafu-article-title">人脸、掌静脉与指纹智能锁：认证链路、失效原因和测试方法</h1><div class="wafu-article-meta"><time datetime="2026-12-02">2026-12-02</time><span class="wafu-article-author">WAFU 技术中心</span><span class="wafu-article-tags"><em class="wafu-tag">智能锁</em><em class="wafu-tag">技术验证</em><em class="wafu-tag">门禁</em></span></div></header><div class="wafu-article-body"><nav aria-label="目录" class="wafu-toc"><h2>目录</h2><ol><li><a href="#section-1">从呈现到开锁：先画出真实链路</a></li><li><a href="#section-2">三种输入，三组现场条件</a></li><li><a href="#section-3">正常匹配与攻击测试应分别评价</a></li><li><a href="#section-4">模板和权限在哪里管理</a></li><li><a href="#section-5">如何组织一次可复测的样门试验</a></li></ol></nav><p>用户说“识别不了”，并不一定是识别算法出了问题。一次开门涉及传感器采集、特征处理、模板比对、权限判断和锁具执行；其中任何环节失败，都可能表现为门没有打开。把这些阶段分开记录，才能让研发、安装和售后团队调查同一个问题。</p>
+<h2 class="wafu-heading-2" id="section-1">从呈现到开锁：先画出真实链路</h2>
+
+<p>一种可能的设计是：设备唤醒后采集生物特征信号，检查采集质量，提取可比对的特征，与登记参考进行比对，再结合用户状态及时间规则作出授权决定，最后请求驱动机构动作。这只是概念流程：实际处理可能位于锁体、控制器、手机或远端服务，需按型号和配置确认。</p>
+<p>采集失败意味着系统未获得可用样本；比对未通过表示样本没有达到既定匹配条件；识别成功后仍可能因为权限停用或不在允许时段而被拒绝。如果授权通过但门没有释放，则应检查供电、驱动反馈、锁舌行程及门体受力。设备界面显示“失败”时，应向供应商确认是否能获取更细的阶段信息。</p><figure class="wafu-image-box"><img alt="人脸、手掌和指纹输入与认证决策的概念示意" class="wafu-image" loading="lazy" src="../images/webp/articles/biometric-authentication-concept.png"/><figcaption class="wafu-image-caption">图 1：认证与备用验证的概念示意。图中服务器仅代表一种可能的处理位置，不表示所有系统都使用云端比对；备用方式须按具体型号确认。 从左到右：信号采集、特征处理、模板比对与权限判断；授权后再由锁具执行。具体处理位置以实际方案为准。</figcaption></figure>
+<h2 class="wafu-heading-2" id="section-2">三种输入，三组现场条件</h2>
+<p>工程评估还要回答“检测质量”和“匹配阈值”在哪里设定。质量检查可能在图像过暗、手指位置偏离或信号不足时拒绝采集；匹配阈值则用于判断可用样本与参考之间的相似程度。两者在用户界面上都可能显示一次失败，但调整阈值无法解决被遮挡的传感器或错误的安装角度。应先保留原始配置，查看设备允许提供的阶段信息，再安排对照测试。</p>
+<p>指纹测试应记录登记过程、按压位置、角度以及手指和传感器表面状态。登记时覆盖的区域与实际使用位置不同，可能影响体验；是否存在影响以及程度如何，应在目标设备上验证。“半导体指纹”本身不能说明识别性能，也不能代替测试报告。</p>
+<p>人脸设备需要在实际安装高度检查取景范围，安排不同站位、背光及低照度条件。桌面演示通过不代表安装在真实门位后仍能稳定采集。如果设备具有补光功能，应记录其启用状态。人物检测、人脸比对和呈现攻击检测是不同功能，不能因为一个环节通过而假设其他环节同样通过。</p>
+<p>掌静脉方案应向供应商确认识别对象、传感器类型、录入方式、推荐距离和手掌方向。掌纹、掌静脉和手势感应不是同一个概念；采购表上应写清实际要求，而不是只写“手掌识别”。环境条件或手势变化对结果的影响，需要用具体设备进行测试。</p>
+<h2 class="wafu-heading-2" id="section-3">正常匹配与攻击测试应分别评价</h2>
+<p>生物特征比对存在统计误差：错误匹配与错误不匹配描述不同结果。供应商给出的指标要连同测试人群、样本数、阈值、环境和设备版本一起理解。少量员工试用可以发现安装和使用问题，却通常不足以证明低概率误匹配水平；报告应写实际测试次数和观察结果，不要把少数样本外推为总体准确率。</p>
+<p>呈现攻击是针对采集环节的干扰尝试。相关检测结果与普通用户能否成功识别不是同一个指标。需要更高保障时，应核查报告的测试对象、攻击方式、设备配置和适用范围，并考虑适当的独立评估。NIST 数字身份指南有助于理解这些概念，但其适用范围特定，不能直接证明某款门锁合规或通过认证。</p>
+<h2 class="wafu-heading-2" id="section-4">模板和权限在哪里管理</h2>
+<h3>登记质量与版本变更</h3>
+<p>登记不是一次独立于运行环境的“初始化”。如果登记阶段用户的位置、传感器表面或光照不具有代表性，后续的失败可能在登记时已经埋下。验收时应记录登记次数、设备是否提示质量不足，以及重新登记是否产生新的参考数据。不同产品可能支持多个样本或模板更新，也可能不支持；应要求供应商说明，而不是假设所有方案都会自动学习。</p>
+<p>升级固件后，确认传感器驱动、特征处理、权限规则以及已登记数据的兼容性。先在隔离样门上保留升级前后的设备版本与配置，使用同一组有授权的测试用例对照；如果升级需要重新登记，应事先安排人员和回退措施。不要将新旧版本的数据混成一个成功率，也不要为了追求更高的通过率而跳过停用用户和失败处理测试。</p>
+<h3>可观察性与问题分派</h3>
+<p>测试结果进入采购决策前，团队应明确可接受的未解决问题及其负责人。对只在特殊条件下出现的失败，记录该条件在真实门位是否可能出现，并确定安装调整或备用验证是否已经验证。不能复现的问题仍需保留设备版本和当时的现场条件，以便后续追踪，而不是直接视为不存在。</p>
+<p>供应商可能出于隐私、安全或设备限制，不向客户暴露每一个内部判断。项目方仍可确认哪些外部证据可用：用户提示、管理端的事件类型、设备时间、固件版本和执行机构反馈。对无法观察的阶段，供应商应提供支持流程和可共享的诊断信息范围；项目方不应为了排障随意导出原始生物数据。</p>
+<p>把问题转交给研发时，优先提供复现条件和对照结果，而不是只有一段“开不了门”的描述。现场人员可以先核对设备供电与安装位置，系统管理员核对账户是否有效，供应商再检查其负责的识别或固件行为。若阶段证据不足，记录共同调查的责任人与下一次检查时间，避免在传感器、网络与门体之间反复转单。</p>
+<p>评审时应询问：原始采集数据是否保留？参考模板存放在哪里？谁可以访问或删除？设备更换及恢复出厂设置时如何处理？读头位于门上，并不能证明比对和存储一定都在锁体内。若涉及网络传输，还应确认数据流、访问控制和维护责任。</p>
+<p>身份匹配与开门授权也应分开。已登记人员可能因为门位、日期或时段限制而不具有开门权限。项目测试可在获得授权后，分别验证有效用户、已停用用户及配置允许时段以外的操作，并记录系统给出的提示。备用进入方式必须提前确认；应急通行遵循项目适用要求。</p>
+<h2 class="wafu-heading-2" id="section-5">如何组织一次可复测的样门试验</h2>
+
+<p>固定型号、固件、门体、供电、安装高度和管理配置，征得测试人员必要同意并使用匿名编号。先记录登记方式，再按计划改变站位、光照、手部状态或呈现角度。尽量一次改变一个主要条件，同时记录采集、比对、授权、执行各阶段结果及重试次数。</p>
+<p>例如，假设一扇样门在正常照明下可以完成采集，强逆光下多次无法采集。团队应先检查视野、补光和安装高度，再控制条件复测，而不是立即调整匹配阈值。如果采集和授权均成功但锁舌未动作，调查重点应转到供电、驱动和机械安装。这个例子用于说明定位方法，不代表具体产品的表现。</p><figure class="wafu-image-box"><img alt="样门上的面部、手掌与指纹测试场景" class="wafu-image" loading="lazy" src="../images/webp/articles/biometric-test-concept.png"/><figcaption class="wafu-image-caption">图 2：样门测试概念示意；图中锁具及其识别能力不对应实际型号。</figcaption></figure>
+<p>测试记录至少包含：匿名参与者编号、设备与版本、环境条件、登记状态、采集结果、比对结果、授权结果、执行结果、错误提示和复测负责人。对不支持观察的阶段写“无法确认”，不要根据最终开门结果倒推内部过程。</p>
+<h3>如何解释一次样本测试</h3>
+<p>同一名志愿者重复十次与十名志愿者各测试一次，能够回答的问题不同。前者有助于发现某个固定姿态下的波动，后者可以暴露更多人与设备之间的交互差异；两者都不能代替经过设计的大规模性能评估。测试前应写明人数、每人次数、登记是否重复，以及失败后是否允许重新摆正姿态。出现未完成的试验时，也要记录其原因，不能只统计最终成功的次数。</p>
+<p>发现故障后建议建立“现象—复现条件—可能阶段—证据—下一步”的记录。例如用户佩戴口罩时无法完成采集，就分别记录未遮挡与遮挡条件、设备提示以及测试次数；如果设备没有暴露内部状态，阶段只能标为待供应商确认。更换安装高度或升级固件后，应在新记录中注明变更，并重新执行基线用例，避免把两种配置下的数据直接合并。</p>
+<p>测试资料可能包含敏感信息。项目团队应先确定谁有权限查看、保存多久、何时删除；优先使用匿名编号与必要的结果记录，不在工单中随意附上原始面部照片或生物特征数据。涉及不同市场的个人信息处理要求时，应由项目负责人根据实际使用地点和用途确认。</p>
+<p><strong>参考：</strong><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B 数字身份认证指南</a>；<a href="https://csrc.nist.gov/glossary/term/presentation_attack">NIST 呈现攻击术语</a>。前者用于解释认证概念，不代表对物理门锁的认证。</p>
+</div><footer class="wafu-article-footer"><section class="wafu-share-section"><h4 class="wafu-share-title">分享本文</h4><div class="wafu-share-buttons"><a aria-label="分享到微博" class="social-icon weibo" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwafulock.cn%2Fresource%2Fbiometric-smart-lock-authentication&amp;title=%E4%BA%BA%E8%84%B8%E3%80%81%E6%8E%8C%E9%9D%99%E8%84%89%E4%B8%8E%E6%8C%87%E7%BA%B9%E6%99%BA%E8%83%BD%E9%94%81%EF%BC%9A%E8%AE%A4%E8%AF%81%E9%93%BE%E8%B7%AF%E3%80%81%E5%A4%B1%E6%95%88%E5%8E%9F%E5%9B%A0%E5%92%8C%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95" rel="noopener noreferrer" target="_blank"></a><button aria-label="复制链接到微信" class="social-icon wechat wafu-share-copy" type="button"></button><a aria-label="抖音" class="social-icon douyin" href="https://v.douyin.com/0wUlMqC9nM4/" rel="noopener noreferrer" target="_blank"></a><a aria-label="哔哩哔哩" class="social-icon bilibili" href="https://space.bilibili.com/3546585736677604" rel="noopener noreferrer" target="_blank"></a><a aria-label="小红书" class="social-icon xiaohongshu" href="https://www.xiaohongshu.com/search_result?keyword=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank"></a><a aria-label="知乎" class="social-icon zhihu" href="https://www.zhihu.com/search?q=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank"></a></div></section><div class="wafu-related-tags"><h4 class="wafu-related-tags-title">相关标签</h4><nav class="wafu-tag-list"><span class="wafu-tag-item">生物识别</span><span class="wafu-tag-item">认证测试</span><span class="wafu-tag-item">智能门锁</span></nav></div><nav aria-label="目录" class="wafu-article-nav"><a class="wafu-nav-prev" href="./hotel-smart-lock-offline-recovery-testing"><span class="wafu-nav-arrow">❮</span><span class="wafu-nav-content"><span class="wafu-nav-label">上一篇</span><span class="wafu-nav-text">酒店智能锁断网后哪些功能还能用？从系统边界到恢复验证</span></span></a><a class="wafu-nav-next" href="./smart-lock-doorbell-compatibility"><span class="wafu-nav-content"><span class="wafu-nav-label">下一篇</span><span class="wafu-nav-text">智能锁与视频门铃组合销售前，要确认哪些兼容条件？</span></span><span class="wafu-nav-arrow">❯</span></a></nav></footer></article><aside class="wafu-side-bar"><section class="wafu-about-card"><img alt="WAFU" class="wafu-brand-logo" src="../images/logo.png"/><h3 class="wafu-brand-name">WAFU</h3><p class="wafu-brand-desc">面向工程项目提供智能锁产品与 OEM/ODM 方案。</p><a class="wafu-more-link" href="../contact">申请项目咨询</a></section><section class="wafu-related-articles"><h4 class="wafu-side-title">相关文章</h4><ul class="wafu-related-list"><li class="wafu-related-item"><a class="wafu-related-link" href="./hotel-mobile-key-credential-exception-testing">酒店移动钥匙与 PMS 对接后，如何验收凭证异常？</a></li><li class="wafu-related-item"><a class="wafu-related-link" href="./invisible-lock-compatibility-issues">B2B 隐形锁：部署中的兼容性挑战与解决方案</a></li><li class="wafu-related-item"><a class="wafu-related-link" href="./invisible-lock-pms-8-questions">隐形锁 + 您的 PMS：集成前必须问清的 8 个问题</a></li><li class="wafu-related-item"><a class="wafu-related-link" href="./hotel-smart-lock-installation-delivery-checklist">酒店智能锁系统：安装与交付清单</a></li></ul></section><section class="wafu-hot-products"><h4 class="wafu-side-title">相关产品</h4><nav class="wafu-product-nav"><a class="wafu-product-link" href="../products/product-X8">WF-X8 智能锁</a><a class="wafu-product-link" href="../products/product-F8">WF-F8 指纹执手锁</a><a class="wafu-product-link" href="../products/product-019">WF-019 隐形遥控锁</a><a class="wafu-product-link" href="../products/product-H2">WF-H2 7合1 智能锁</a></nav></section><section class="wafu-consult-card"><h4 class="wafu-consult-title">联系 WAFU</h4><p class="wafu-consult-desc">与团队沟通样品、项目适配和交付要求。</p><a class="wafu-consult-btn" href="../contact">申请项目咨询</a></section></aside></section></main>
+<footer class="footer">
+<div class="footer-content">
+<section class="footer-col">
+<h2 class="footer-title">华府智能锁</h2>
+<p class="footer-text">
+                    深圳市华府智能科技有限公司成立于 2013 年，拥有 13 年智能锁研发及生产经验，服务全球 8000+ 客户。专业提供智能门锁、隐形防盗锁、人脸识别锁等全系列产品的 OEM/ODM 方案，广泛应用于公寓、酒店、办公及住宅项目，致力于打造高品质智能安防产品。
+                </p>
+<div aria-label="社交媒体" class="footer-socials">
+<a aria-label="微信" class="social-icon wechat" href="#wechat" title="微信"></a>
+<a aria-label="抖音" class="social-icon douyin" href="https://v.douyin.com/0wUlMqC9nM4/" rel="noopener noreferrer" target="_blank" title="抖音"></a>
+<a aria-label="哔哩哔哩" class="social-icon bilibili" href="https://space.bilibili.com/3546585736677604" rel="noopener noreferrer" target="_blank" title="哔哩哔哩"></a>
+<a aria-label="微博" class="social-icon weibo" href="https://s.weibo.com/weibo?q=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank" title="微博"></a>
+<a aria-label="小红书" class="social-icon xiaohongshu" href="https://www.xiaohongshu.com/search_result?keyword=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank" title="小红书"></a>
+<a aria-label="知乎" class="social-icon zhihu" href="https://www.zhihu.com/search?q=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank" title="知乎"></a>
+</div>
+</section>
+<section class="footer-col">
+<h2 class="footer-title">快速链接</h2>
+<ul class="footer-list">
+<li><a href="/">首页</a></li>
+<li><a href="../products">产品中心</a></li>
+<li><a href="../applicable">应用场景</a></li>
+<li><a href="../about">关于我们</a></li>
+<li><a href="../resource">资源中心</a></li>
+<li><a href="../news">新闻中心</a></li>
+<li><a href="../contact">联系我们</a></li>
+</ul>
+</section>
+<section class="footer-col">
+<h2 class="footer-title">产品分类</h2>
+<ul class="footer-list">
+<li><a href="../products#product-RemoteLocks">隐形遥控锁</a></li>
+<li><a href="../products#product-HandleLocks">执手锁</a></li>
+<li><a href="../products#product-PanelLocks">面板锁</a></li>
+<li><a href="../products#product-CameraLocks">猫眼摄像锁</a></li>
+<li><a href="../products#product-KnobLocks">球形门锁</a></li>
+</ul>
+</section>
+<section class="footer-col">
+<h2 class="footer-title">全球站点</h2>
+<ul class="footer-list">
+<li><a href="https://wafuen.com/" hreflang="en">English</a></li>
+<li><a href="https://wafulockde.com/" hreflang="de">Deutsch</a></li>
+<li><a href="https://wafulockes.com/" hreflang="es">Español</a></li>
+<li><a href="https://wafulockpt.com/" hreflang="pt">Português</a></li>
+<li><a href="https://wafulockfr.com/" hreflang="fr">Français</a></li>
+<li><a href="https://wafulockit.com/" hreflang="it">Italiano</a></li>
+<li><a href="https://wafulockru.com/" hreflang="ru">Русский</a></li>
+<li><a href="https://wafulock.cn/" hreflang="zh-CN">简体中文</a></li>
+</ul>
+</section>
+<section class="footer-col">
+<h2 class="footer-title">联系我们</h2>
+<ul class="footer-contact">
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">✉️</span>
+                        国内咨询：szwafu@163.com
+                    </li>
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">✉️</span>
+                        海外咨询：wafutechnology@outlook.com
+                    </li>
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">📞</span>
+<a class="footer-contact-link" href="tel:+8615914193183">手机：+86 15914193183</a>
+</li>
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">💬</span>
+                        微信：15914193183（手机同号）
+                    </li>
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">🕒</span>
+                        周一至周六：9:00–18:00（GMT+8）
+                    </li>
+</ul>
+</section>
+</div>
+<div class="footer-separator"></div>
+<div class="footer-bottom-wrapper">
+<div class="footer-bottom">
+<span>© 2026 深圳市华府智能科技有限公司 版权所有</span>
+<a class="footer-privacy" href="../privacy">隐私政策</a>
+<a class="footer-sitemap" href="../sitemap">站点地图</a><a class="footer-icp" href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">粤ICP备17093211号</a>
+</div>
+</div>
+</footer>
+<script defer="" src="../js/wechat-footer.js?v=20260705"></script><script defer="" src="../js/article-share.js?v=20260705"></script><script defer="" src="../js/all.js"></script>
+</body></html>

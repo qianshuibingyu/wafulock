@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>酒店智能锁断网后哪些功能还能用？从系统边界到恢复验证 | WAFU</title>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<link href="../css/technology-page.css" rel="stylesheet"/>
+<link href="../css/components.css?v=20261201-footer-layout" rel="stylesheet"/>
+<link href="/images/favicon.png" rel="icon" type="image/png"/>
+<meta content="从技术链路、现场测试和系统边界出发，核对智能门锁项目的实际行为。" name="description"/><meta content="智能锁, 技术测试, 门禁" name="keywords"/><link href="https://wafulock.cn/resource/hotel-smart-lock-offline-recovery-testing" rel="canonical"/><link href="https://wafuen.com/resource/hotel-smart-lock-offline-recovery-testing" hreflang="x-default" rel="alternate"/><link href="https://wafulock.cn/resource/hotel-smart-lock-offline-recovery-testing" hreflang="zh-CN" rel="alternate"/><link href="https://wafuen.com/resource/hotel-smart-lock-offline-recovery-testing" hreflang="en" rel="alternate"/><meta content="article" property="og:type"/><meta content="zh_CN" property="og:locale"/><meta content="酒店智能锁断网后哪些功能还能用？从系统边界到恢复验证" property="og:title"/><meta content="从技术链路、现场测试和系统边界出发，核对智能门锁项目的实际行为。" property="og:description"/><meta content="https://wafulock.cn/resource/hotel-smart-lock-offline-recovery-testing" property="og:url"/><meta content="https://wafulock.cn/images/webp/articles/hotel-lock-fault-architecture-en.png" property="og:image"/><meta content="2026-11-14" property="article:published_time"/><meta content="2026-11-14" property="article:modified_time"/><meta content="summary_large_image" name="twitter:card"/><meta content="酒店智能锁断网后哪些功能还能用？从系统边界到恢复验证" name="twitter:title"/><meta content="从技术链路、现场测试和系统边界出发，核对智能门锁项目的实际行为。" name="twitter:description"/><meta content="https://wafulock.cn/images/webp/articles/hotel-lock-fault-architecture-en.png" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "酒店智能锁断网后哪些功能还能用？从系统边界到恢复验证", "description": "智能门锁技术验证及系统边界。", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "zh-CN", "url": "https://wafulock.cn/resource/hotel-smart-lock-offline-recovery-testing", "author": {"@type": "Organization", "name": "WAFU"}, "publisher": {"@type": "Organization", "name": "WAFU"}}</script></head>
+<body>
+<nav class="navbar">
+<div class="nav-container">
+<a class="nav-logo" href="/">
+<img alt="WAFU标志" decoding="async" height="90" src="../images/logo.png" width="90"/>
+</a>
+<button aria-label="移动端菜单按钮" class="nav-toggle" id="navToggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<ul class="nav-list" id="navList">
+<li class="nav-item">
+<a class="nav-link" href="/">首页</a>
+</li>
+<li class="nav-item dropdown">
+<a class="nav-link" href="../products">产品中心</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-link" href="../products#product-RemoteLocks">隐形遥控锁</a></li>
+<li><a class="dropdown-link" href="../products#product-HandleLocks">指纹执手锁</a></li>
+<li><a class="dropdown-link" href="../products#product-PanelLocks">面板锁</a></li>
+<li><a class="dropdown-link" href="../products#product-CameraLocks">猫眼智能锁</a></li>
+<li><a class="dropdown-link" href="../products#product-KnobLocks">球形锁</a></li>
+</ul>
+</li>
+<li class="nav-item dropdown">
+<a class="nav-link" href="../applicable">应用场景</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-link" href="../applicable/residence">住宅</a></li>
+<li><a class="dropdown-link" href="../applicable/office">办公室</a></li>
+<li><a class="dropdown-link" href="../applicable/apartment">公寓</a></li>
+<li><a class="dropdown-link" href="../applicable/hotel">酒店</a></li>
+<li><a class="dropdown-link" href="../applicable/dormitory">学校宿舍</a></li>
+</ul>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../about">关于我们</a>
+</li>
+<li class="nav-item dropdown">
+<a class="nav-link active" href="../resource">资源中心</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-link" href="../resource/technology">技术文章</a></li>
+<li><a class="dropdown-link" href="../resource/question">常见问题</a></li>
+</ul>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../news">新闻中心</a>
+</li>
+<li class="nav-item dropdown">
+<span class="nav-link">语言</span>
+<ul class="dropdown-menu">
+<li><a class="dropdown-link" href="https://wafuen.com/resource/hotel-mobile-key-credential-exception-testing">English</a></li>
+<li><a class="dropdown-link" href="https://wafulockes.com/resource/hotel-mobile-key-credential-exception-testing">Español</a></li>
+<li><a class="dropdown-link" href="https://wafulockpt.com/resource/hotel-mobile-key-credential-exception-testing">Português</a></li>
+<li><a class="dropdown-link" href="https://wafulockde.com/resource/hotel-mobile-key-credential-exception-testing">Deutsch</a></li>
+<li><a class="dropdown-link" href="https://wafulockfr.com/resource/hotel-mobile-key-credential-exception-testing">Français</a></li>
+<li><a class="dropdown-link" href="https://wafulockit.com/resource/hotel-mobile-key-credential-exception-testing">Italiano</a></li>
+<li><a class="dropdown-link" href="https://wafulockru.com/resource/hotel-mobile-key-credential-exception-testing">Русский</a></li>
+<li><a class="dropdown-link" href="https://wafulock.cn/resource/hotel-mobile-key-credential-exception-testing" hreflang="zh-CN">简体中文</a></li>
+</ul>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../contact">联系我们</a>
+</li>
+</ul>
+</div>
+</nav>
+<nav aria-label="面包屑导航" class="breadcrumb-nav"><div class="breadcrumb-inner"><a class="breadcrumb-item" href="../index">首页</a><span class="breadcrumb-separator"></span><a class="breadcrumb-item" href="../resource">资源中心</a><span class="breadcrumb-separator"></span><a class="breadcrumb-item" href="./technology">技术文章</a><span class="breadcrumb-separator"></span><span aria-current="page" class="breadcrumb-current">酒店智能锁断网后哪些功能还能用？从系统边界到恢复验证</span></div></nav>
+<main><section class="wafu-tech-article"><article class="wafu-main-content"><header class="wafu-article-header"><h1 class="wafu-article-title">酒店智能锁断网后哪些功能还能用？从系统边界到恢复验证</h1><div class="wafu-article-meta"><time datetime="2026-12-05">2026-12-05</time><span class="wafu-article-author">WAFU 技术中心</span><span class="wafu-article-tags"><em class="wafu-tag">智能锁</em><em class="wafu-tag">技术验证</em><em class="wafu-tag">门禁</em></span></div></header><div class="wafu-article-body"><nav aria-label="目录" class="wafu-toc"><h2>目录</h2><ol><li><a href="#section-1">先画实际系统边界</a></li><li><a href="#section-2">把故障分成四个位置</a></li><li><a href="#section-3">用凭证生命周期建立用例</a></li><li><a href="#section-4">恢复不等于数据已经一致</a></li><li><a href="#section-5">让另一位工程师能够复测</a></li></ol></nav><p>“断网后还能开门吗？”需要先明确断在哪里、使用什么凭证、执行什么操作。一扇锁可能依赖本地控制器，也可能通过网关、现场管理系统或远端平台交换信息。验证时，应将问题改为：某处链路中断期间，某个操作能否达到约定结果，恢复后如何核对证据？</p>
+<h2 class="wafu-heading-2" id="section-1">先画实际系统边界</h2>
+
+
+<p>概念系统中，门锁读取凭证，可能通过网关或其他连接方式与酒店网络、管理平台和前台终端通信。也有不使用网关或远端平台的方案。项目图必须标明实际存在的设备、连接、供电来源、网络归属及数据流向，不能直接照搬通用拓扑。</p>
+<p>对于每条路径，记录它承载的操作、管理责任、失败提示和可观察状态。权限可能由前台提交、平台处理，再由设备接收并应用。管理界面显示请求成功，不一定代表所有门锁已应用变更；供应商应说明每一步确认的具体含义。</p><figure class="wafu-image-box"><img alt="酒店门锁、可选网关、网络和平台故障位置示意" class="wafu-image" loading="lazy" src="../images/webp/articles/hotel-lock-fault-architecture-en.png"/><figcaption class="wafu-image-caption">图 1：酒店门锁系统的概念示意，网关、云平台及凭证类型因方案而异。图中模块仅用于区分故障位置，并非实际项目拓扑。 图中 Face 旁为卡片图标，属于示意图标注错误；架构及功能以具体方案为准。</figcaption></figure>
+<p>系统图还应标注每个关键判断的执行位置。例如，权限是否保存在锁体、时段校验依靠哪个时钟，以及前台终端是否必须连接某个服务，都需要依据实际方案确认。不要因为图中画出了云平台，就推断每一次开门都要经过互联网；也不要因为系统能读取本地卡片，就推断远端撤销一定能立即生效。两种情况都要以设备配置和证据为准。</p>
+<h2 class="wafu-heading-2" id="section-2">把故障分成四个位置</h2>
+<p><strong>锁体供电异常。</strong> 电量或供电问题可能影响读卡、判断、通信或执行，具体取决于设计。需要核对电量告警、已确认的应急进入方式、恢复供电后时间和配置是否正确。不能假定每个型号都配有外接供电接口。</p>
+<p><strong>锁体与网关连接中断。</strong> 如果项目采用网关，在受控环境中隔离这段连接，分别验证已生效凭证、本地操作和从管理端发出的变更。网关指示灯亮或平台显示在线，都不能单独证明某扇门已接收权限。</p>
+<p><strong>现场网络或互联网中断。</strong> 依照真实拓扑分别测试。互联网中断时，本地管理系统可能仍可访问，也可能无法执行相应操作，应以项目实测为准。测试前须防止请求影响真实住客和生产权限。</p>
+<p><strong>管理平台不可用。</strong> 平台维护、应用故障或账号不可用与锁体断电是不同事件。分别观察既有凭证、新权限、撤销请求和状态展示，再确认恢复后哪些操作需要人工处理。</p>
+<h2 class="wafu-heading-2" id="section-3">用凭证生命周期建立用例</h2>
+
+
+<p>先指定测试门、测试人员、非住客凭证、有效期、设备时钟及软件版本；在正常状态下验证基线。然后测试中断前已生效的凭证、中断期间请求新增的凭证、计划在中断期间到期的凭证，以及撤销请求。</p>
+<p>每项记录应区分“界面接收请求”“管理服务处理”“设备收到并应用”和“门锁实际动作”。不能观察的步骤记为待确认，避免从一个界面状态推断完整链路。预期结果应在测试前由项目方和供应商按具体型号及配置约定；涉及设备本地时钟的方案还应核对时间设置与偏差影响。</p><figure class="wafu-image-box"><img alt="连接中断与恢复测试的五个阶段" class="wafu-image" loading="lazy" src="../images/webp/articles/hotel-lock-interruption-test-en.png"/><figcaption class="wafu-image-caption">图 2：测试流程示意：建立基线、断开指定链路、验证凭证、恢复连接、核对权限与事件。离线和同步能力均需实测；具体凭证和观察方式以项目配置为准。</figcaption></figure>
+<p>安排测试顺序时，应先使用已知有效且权限明确的测试凭证，确保测试门在基线状态下确实可以按预期操作。每次只隔离一个预定故障位置，并记录断开位置与时间；如果同时关闭网关和平台，就无法仅凭结果判断是哪一段造成影响。新增、撤销和到期用例应分别记录，尤其不能把某种凭证的结果推广到其他凭证类型。</p>
+<p>同一用例可以有多个观察者：前台记录请求和屏幕提示，现场测试人员记录门锁指示与动作，集成商记录可获取的系统状态。各方在同一时间基准下汇总记录。对于无法确认设备是否接收的请求，项目预案应规定负责人和后续核对动作，而不是简单标记为成功或失败。</p>
+<h2 class="wafu-heading-2" id="section-4">恢复不等于数据已经一致</h2>
+<h3>冲突与重复操作如何记录</h3>
+<p>同一凭证在连接中断期间可能出现多次管理请求，例如先新增、后撤销。应分别记录请求时间、发起人、界面返回状态和最终设备验证，不要把最后一次点击自动当成锁体的最终状态。如果系统提供请求编号，应保留编号；若没有，也应以测试编号关联前台和现场记录。系统如何排序、重试或处理重复请求必须向供应商确认。</p>
+<p>恢复演练中还要注意观测方式本身的局限。管理屏幕可能显示最近一次已知状态，而不是实时读取；现场门锁可能没有可直接查看的版本号；设备与平台时钟也可能不一致。记录实际证据及其来源，并把界面更新时间和观察时间分开写。系统未显示记录时，应继续调查其日志范围、存储策略与连接状态，不能仅凭空白页面判断事件是否发生。</p>
+<h3>从单门试验扩大到项目验收</h3>
+<p>选择代表性门位时，考虑其使用的网关、网络路径、固件和权限配置，而不只看房号。先在一扇隔离样门完成基线与恢复，再由项目方决定是否增加不同楼层或不同设备组合。增加门位不会自动证明所有场景可靠，验收记录需要列出实际覆盖范围和未覆盖情况。</p>
+<p>在交接会议中，把每项待确认问题转化成可关闭的动作：由谁提供哪一份版本对应的说明、在哪扇测试门复现、预期观察哪一项证据、何时复查。如果实际行为与采购承诺不一致，应先记录差异与临时运营安排，再决定是否需要配置调整或供应商修复；不要依赖口头承诺替代回归记录。</p>
+<p>连接恢复后，先确认设备和管理服务的连接状态，再逐项比较测试期间提交的权限变更与门锁实际状态。如果系统提供事件记录，应检查时间、来源、顺序和可见范围。是否缓存、补传、去重或产生重复记录，都要由产品资料及测试证明；没有日志也不能直接证明没有操作发生。</p>
+<p>例如，假设测试门的网关被断开后，前台提交撤销测试凭证的请求。界面确认收到请求，但团队无法观察锁体是否应用。此时应记录“请求已接收，设备应用状态待确认”，并按照项目预案处理。连接恢复后，再在受控条件下使用该测试凭证核对结果。这个案例只说明状态判读，不代表任何产品的默认行为。</p>
+<h2 class="wafu-heading-2" id="section-5">让另一位工程师能够复测</h2>
+<h3>为不同凭证建立独立的预期结果</h3>
+<p>不同凭证可能有不同的下发路径与有效期判断方式。测试方案应先列出项目实际使用的凭证类型，以及它们的申请、制作、领取、失效和撤销由哪些组件处理。前台终端或移动设备可能参与某些方案，但需要根据具体供应商的架构确认。每一种类型都应分别记录中断前已生效和中断后请求变更的情形。</p>
+<p>对有效期测试，应写下生效时间、到期时间、时区和锁体时钟来源，并在约定的时间点观察结果。如果系统不允许查看设备时钟，应记录限制并询问可用的核对方式。不要通过修改生产门锁时间制造测试条件；结束后按供应商说明恢复样机，并重新运行基线。</p>
+<p>如果测试门显示允许但物理门没有释放，记录指示灯、声音、锁舌与门状态，并排查门扇受力。如果管理端显示已撤销而现场仍能进入，则记录测试凭证身份、请求编号、连接状态及观察时间，再由授权团队调查。不要反复重试掩盖首次结果；后续操作使用新的测试编号。</p>
+<h3>明确验收结论的证据等级</h3>
+<p>报告也应注明哪些环节由供应商证据支持、哪些由现场人员实际观察。例如，平台收到请求和锁体最终执行是两个不同证据点；若只观察到其中一个，就单独记录，不以供应商宣传材料补足另一个。复测时使用同一设备和配置，或明确写出变化。</p>
+<p>验收报告可区分“已按记录通过”“观察到偏差”“无法观察”和“未测试”。通过只说明指定设备、配置和场景下满足约定结果，不应写成所有酒店和所有故障均适用。偏差应附复现条件；无法观察的环节应注明原因及替代核验方式；未执行的场景应说明后续安排。</p>
+<p>供应商提供软件修复后，先确认升级对象与恢复方式，再重跑受影响用例以及既有凭证、权限撤销和正常通行基线。比较结果时保留版本号和时间，不覆盖旧记录。相关各方确认实际结果满足验收标准后才能关闭问题；仍有未知项时，应明确运营限制和负责人。</p>
+<p>记录表至少包括锁体型号、序列号、固件、网关和平台版本、网络拓扑、故障位置、开始与恢复时间、凭证类型与有效期、操作者、界面反馈、门锁结果、事件证据和负责人。注明项目时区以及设备时钟是否同步，以便重建事件顺序。</p>
+<p>演练应安排授权维护窗口、指定测试门和非真实住客凭证，并准备已确认的恢复方式。涉及消防、疏散及应急通行时，遵循项目所在地适用要求和现场安全方案。完成后撤销测试凭证、恢复原配置，列出问题与复测责任。</p>
+<p>如果不同门位使用不同网关、信号路径、固件或管理配置，选择代表性门位分别执行测试；一扇门通过不能证明整栋楼完全一致。版本更新或拓扑变更后，重新确认哪些用例需要回归，保留旧结果以便比较。对不具备测试条件的故障场景，应在验收记录中列为未验证，而不是用正常联网演示替代。</p>
+<p><strong>参考：</strong><a href="https://csrc.nist.gov/news/2025/iot-device-network-behavior-nist-ir-8349">NIST IR 8349：IoT 设备网络行为</a>。该资料用于说明记录设备网络行为的方法，不证明具体门锁具有离线功能。</p>
+</div><footer class="wafu-article-footer"><section class="wafu-share-section"><h4 class="wafu-share-title">分享本文</h4><div class="wafu-share-buttons"><a aria-label="分享到微博" class="social-icon weibo" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwafulock.cn%2Fresource%2Fhotel-smart-lock-offline-recovery-testing&amp;title=%E9%85%92%E5%BA%97%E6%99%BA%E8%83%BD%E9%94%81%E6%96%AD%E7%BD%91%E5%90%8E%E5%93%AA%E4%BA%9B%E5%8A%9F%E8%83%BD%E8%BF%98%E8%83%BD%E7%94%A8%EF%BC%9F%E4%BB%8E%E7%B3%BB%E7%BB%9F%E8%BE%B9%E7%95%8C%E5%88%B0%E6%81%A2%E5%A4%8D%E9%AA%8C%E8%AF%81" rel="noopener noreferrer" target="_blank"></a><button aria-label="复制链接到微信" class="social-icon wechat wafu-share-copy" type="button"></button><a aria-label="抖音" class="social-icon douyin" href="https://v.douyin.com/0wUlMqC9nM4/" rel="noopener noreferrer" target="_blank"></a><a aria-label="哔哩哔哩" class="social-icon bilibili" href="https://space.bilibili.com/3546585736677604" rel="noopener noreferrer" target="_blank"></a><a aria-label="小红书" class="social-icon xiaohongshu" href="https://www.xiaohongshu.com/search_result?keyword=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank"></a><a aria-label="知乎" class="social-icon zhihu" href="https://www.zhihu.com/search?q=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank"></a></div></section><div class="wafu-related-tags"><h4 class="wafu-related-tags-title">相关标签</h4><nav class="wafu-tag-list"><span class="wafu-tag-item">酒店门锁</span><span class="wafu-tag-item">断网测试</span><span class="wafu-tag-item">恢复验证</span></nav></div><nav aria-label="目录" class="wafu-article-nav"><span aria-disabled="true" class="wafu-nav-prev wafu-nav-disabled"><span class="wafu-nav-arrow">❮</span><span class="wafu-nav-content"><span class="wafu-nav-label">上一篇</span><span class="wafu-nav-text">本栏目第一篇</span></span></span><a class="wafu-nav-next" href="./biometric-smart-lock-authentication"><span class="wafu-nav-content"><span class="wafu-nav-label">下一篇</span><span class="wafu-nav-text">人脸、掌静脉与指纹智能锁：认证链路、失效原因和测试方法</span></span><span class="wafu-nav-arrow">❯</span></a></nav></footer></article><aside class="wafu-side-bar"><section class="wafu-about-card"><img alt="WAFU" class="wafu-brand-logo" src="../images/logo.png"/><h3 class="wafu-brand-name">WAFU</h3><p class="wafu-brand-desc">面向工程项目提供智能锁产品与 OEM/ODM 方案。</p><a class="wafu-more-link" href="../contact">申请项目咨询</a></section><section class="wafu-related-articles"><h4 class="wafu-side-title">相关文章</h4><ul class="wafu-related-list"><li class="wafu-related-item"><a class="wafu-related-link" href="./hotel-mobile-key-credential-exception-testing">酒店移动钥匙与 PMS 对接后，如何验收凭证异常？</a></li><li class="wafu-related-item"><a class="wafu-related-link" href="./invisible-lock-compatibility-issues">B2B 隐形锁：部署中的兼容性挑战与解决方案</a></li><li class="wafu-related-item"><a class="wafu-related-link" href="./invisible-lock-pms-8-questions">隐形锁 + 您的 PMS：集成前必须问清的 8 个问题</a></li><li class="wafu-related-item"><a class="wafu-related-link" href="./hotel-smart-lock-installation-delivery-checklist">酒店智能锁系统：安装与交付清单</a></li></ul></section><section class="wafu-hot-products"><h4 class="wafu-side-title">相关产品</h4><nav class="wafu-product-nav"><a class="wafu-product-link" href="../products/product-X8">WF-X8 智能锁</a><a class="wafu-product-link" href="../products/product-F8">WF-F8 指纹执手锁</a><a class="wafu-product-link" href="../products/product-019">WF-019 隐形遥控锁</a><a class="wafu-product-link" href="../products/product-H2">WF-H2 7合1 智能锁</a></nav></section><section class="wafu-consult-card"><h4 class="wafu-consult-title">联系 WAFU</h4><p class="wafu-consult-desc">与团队沟通样品、项目适配和交付要求。</p><a class="wafu-consult-btn" href="../contact">申请项目咨询</a></section></aside></section></main>
+<footer class="footer">
+<div class="footer-content">
+<section class="footer-col">
+<h2 class="footer-title">华府智能锁</h2>
+<p class="footer-text">
+                    深圳市华府智能科技有限公司成立于 2013 年，拥有 13 年智能锁研发及生产经验，服务全球 8000+ 客户。专业提供智能门锁、隐形防盗锁、人脸识别锁等全系列产品的 OEM/ODM 方案，广泛应用于公寓、酒店、办公及住宅项目，致力于打造高品质智能安防产品。
+                </p>
+<div aria-label="社交媒体" class="footer-socials">
+<a aria-label="微信" class="social-icon wechat" href="#wechat" title="微信"></a>
+<a aria-label="抖音" class="social-icon douyin" href="https://v.douyin.com/0wUlMqC9nM4/" rel="noopener noreferrer" target="_blank" title="抖音"></a>
+<a aria-label="哔哩哔哩" class="social-icon bilibili" href="https://space.bilibili.com/3546585736677604" rel="noopener noreferrer" target="_blank" title="哔哩哔哩"></a>
+<a aria-label="微博" class="social-icon weibo" href="https://s.weibo.com/weibo?q=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank" title="微博"></a>
+<a aria-label="小红书" class="social-icon xiaohongshu" href="https://www.xiaohongshu.com/search_result?keyword=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank" title="小红书"></a>
+<a aria-label="知乎" class="social-icon zhihu" href="https://www.zhihu.com/search?q=WAFU%E6%99%BA%E8%83%BD%E9%94%81" rel="noopener noreferrer" target="_blank" title="知乎"></a>
+</div>
+</section>
+<section class="footer-col">
+<h2 class="footer-title">快速链接</h2>
+<ul class="footer-list">
+<li><a href="/">首页</a></li>
+<li><a href="../products">产品中心</a></li>
+<li><a href="../applicable">应用场景</a></li>
+<li><a href="../about">关于我们</a></li>
+<li><a href="../resource">资源中心</a></li>
+<li><a href="../news">新闻中心</a></li>
+<li><a href="../contact">联系我们</a></li>
+</ul>
+</section>
+<section class="footer-col">
+<h2 class="footer-title">产品分类</h2>
+<ul class="footer-list">
+<li><a href="../products#product-RemoteLocks">隐形遥控锁</a></li>
+<li><a href="../products#product-HandleLocks">执手锁</a></li>
+<li><a href="../products#product-PanelLocks">面板锁</a></li>
+<li><a href="../products#product-CameraLocks">猫眼摄像锁</a></li>
+<li><a href="../products#product-KnobLocks">球形门锁</a></li>
+</ul>
+</section>
+<section class="footer-col">
+<h2 class="footer-title">全球站点</h2>
+<ul class="footer-list">
+<li><a href="https://wafuen.com/" hreflang="en">English</a></li>
+<li><a href="https://wafulockde.com/" hreflang="de">Deutsch</a></li>
+<li><a href="https://wafulockes.com/" hreflang="es">Español</a></li>
+<li><a href="https://wafulockpt.com/" hreflang="pt">Português</a></li>
+<li><a href="https://wafulockfr.com/" hreflang="fr">Français</a></li>
+<li><a href="https://wafulockit.com/" hreflang="it">Italiano</a></li>
+<li><a href="https://wafulockru.com/" hreflang="ru">Русский</a></li>
+<li><a href="https://wafulock.cn/" hreflang="zh-CN">简体中文</a></li>
+</ul>
+</section>
+<section class="footer-col">
+<h2 class="footer-title">联系我们</h2>
+<ul class="footer-contact">
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">✉️</span>
+                        国内咨询：szwafu@163.com
+                    </li>
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">✉️</span>
+                        海外咨询：wafutechnology@outlook.com
+                    </li>
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">📞</span>
+<a class="footer-contact-link" href="tel:+8615914193183">手机：+86 15914193183</a>
+</li>
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">💬</span>
+                        微信：15914193183（手机同号）
+                    </li>
+<li class="footer-contact-item">
+<span aria-hidden="true" class="footer-icon">🕒</span>
+                        周一至周六：9:00–18:00（GMT+8）
+                    </li>
+</ul>
+</section>
+</div>
+<div class="footer-separator"></div>
+<div class="footer-bottom-wrapper">
+<div class="footer-bottom">
+<span>© 2026 深圳市华府智能科技有限公司 版权所有</span>
+<a class="footer-privacy" href="../privacy">隐私政策</a>
+<a class="footer-sitemap" href="../sitemap">站点地图</a><a class="footer-icp" href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">粤ICP备17093211号</a>
+</div>
+</div>
+</footer>
+<script defer="" src="../js/wechat-footer.js?v=20260705"></script><script defer="" src="../js/article-share.js?v=20260705"></script><script defer="" src="../js/all.js"></script>
+</body></html>
