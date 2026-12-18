@@ -27,7 +27,7 @@ body {
     text-align: center;
     font-size: 8rem;
     font-weight: 700;
-    color: #1a73e8;
+    color: #c9272c;
     margin: 0 0 10px;
 }
 
@@ -60,7 +60,7 @@ body {
 }
 
 .search-404 input:focus {
-    border-color: #1a73e8;
+    border-color: #c9272c;
 }
 
 .search-404 .button {
@@ -79,24 +79,24 @@ body {
 }
 
 .button-primary {
-    background: rgb(26, 115, 232);
+    background: rgb(201, 39, 44);
     color: #fff;
-    box-shadow: 0 4px 14px rgba(93, 173, 226, .4);
+    box-shadow: 0 4px 14px rgba(201, 39, 44, .22);
 }
 
 .button-primary:hover {
-    background: rgb(13, 71, 161);
+    background: rgb(165, 31, 36);
     transform: translateY(-2px);
 }
 
 .button-secondary {
     background: #fff;
-    color: rgb(26, 115, 232);
-    border: 2px solid rgb(26, 115, 232);
+    color: rgb(201, 39, 44);
+    border: 2px solid rgb(201, 39, 44);
 }
 
 .button-secondary:hover {
-    background: #f0f7ff;
+    background: #fff1f1;
 }
 
 /* 快速导航 */
